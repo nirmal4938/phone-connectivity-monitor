@@ -199,6 +199,14 @@ app.get("/", (req, res) => {
 </body>
 </html>`);
 });
+app.get("/api/logs", auth, (req, res) => {
+  res.json({
+    isOnline,
+    lastHeartbeat,
+    timeoutSec: TIMEOUT_MS / 1000,
+    logs: eventLogs,
+  });
+});
 
 app.listen(PORT, () => {
   console.log(`🚀 Monitor running at http://localhost:${PORT}`);
